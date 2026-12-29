@@ -1,0 +1,182 @@
+
+
+========================================================================
+Problem 12.7
+Question: Is one share of A plus one share of B a geometric Brownian motion?
+========================================================================
+
+>> Idea: a GBM must have the same percentage volatility whatever the prices are
+V = S_A + S_B, so dV = dS_A + dS_B. With independent shocks,
+Var(dV/V) / dt = (sig_A S_A / V)^2 + (sig_B S_B / V)^2. 
+
+>> Counterexample: give both stocks sigma = 30%
+ S_A S_B portfolio_vol_pct
+  50  50             21.21
+  70  30             22.85
+  90  10             27.17
+
+>> Conclusion
+All three portfolios are worth 100 but have different volatilities, and prices move from
+one state to another over time. Volatility is therefore not constant: V is NOT a GBM.
+This holds even with identical drifts and volatilities. A sum of lognormals is not lognormal. 
+
+
+========================================================================
+Problem 12.15
+Question: Processes for 2S, S^2, e^S and e^{r(T-t)}/S
+========================================================================
+
+>> One rule covers (a), (b), (d): y = g(t) S^n
+Ito's lemma gives dy/y = [g'/g + n mu + 0.5 n(n-1) sig^2] dt + n sig dz. 
+ Part          g  n    drift_over_y diffusion_over_y
+    a          2  1              mu              sig
+    b          1  2    2 mu + sig^2            2 sig
+    d e^{r(T-t)} -1 -r - mu + sig^2             -sig
+(a) dy = mu y dt + sig y dz
+(b) dy = (2 mu + sig^2) y dt + 2 sig y dz
+(d) dy = (sig^2 - mu - r) y dt - sig y dz 
+
+>> (c) y = e^S is not a power of S, so apply Ito directly
+dy/dS = y, d2y/dS2 = y, S = ln y:
+dy = [mu y ln y + 0.5 sig^2 y (ln y)^2] dt + sig y ln y dz 
+Reading the results: (a), (b), (d) stay GBM (constant coefficients per unit of y); (c) does not.
+In (d) the minus sign means y falls when S is shocked upwards. 
+
+
+========================================================================
+Problem 12.16
+Question: P(stock > 80 in two years), S = 50, mu = 12%, sigma = 30%
+========================================================================
+
+>> Analytical solution (real-world drift mu, since this is a probability, not a price)
+ln S_T is normal with mean 4.062023 and s.d. 0.424264
+z = (ln 80 - 4.062023) / 0.424264 = 0.754256
+P(S_T > 80) = 1 - N(z) = 0.2253
+
+>> Simulation check
+Share of 1,000,000 simulated prices above 80: 0.2254
+Median price 58.09 is below the mean price 63.56 because the distribution is right-skewed.
+
+
+========================================================================
+Problem 13.3
+Question: Explain risk-neutral valuation
+========================================================================
+
+>> A one-step example
+S = 100 moves to 120 or 90, r = 0, call with K = 100 pays 20 or 0.
+Hold Delta = (20-0)/(120-90) = 2/3 share and borrow 60: the portfolio pays 20 or 0.
+So the call costs 100(2/3) - 60 = 6.67. The chance of an up move was never used. 
+The same number: q = (100-90)/(120-90) = 1/3 and q x 20 = 6.6667
+
+>> General principle
+Because the derivative can be hedged, its price does not depend on risk attitudes.
+So price it in an imaginary world where every asset earns r:
+  1. replace the stock drift mu by r;
+  2. take the expected payoff;
+  3. discount at r.
+In continuous time the hedge Delta = df/dS removes the random term and mu with it,
+leaving f_t + r S f_S + 0.5 sig^2 S^2 f_SS = r f.
+The probabilities are a pricing device. Investors need not be risk-neutral and real
+stocks need not earn r. 
+
+
+========================================================================
+Problem 13.18
+Question: Show that Black-Scholes prices satisfy put-call parity
+========================================================================
+
+>> Algebra
+c - p = S N(d1) - K e^{-rT} N(d2) - K e^{-rT} N(-d2) + S N(-d1)
+      = S [N(d1) + N(-d1)] - K e^{-rT} [N(d2) + N(-d2)]
+      = S - K e^{-rT}, using N(x) + N(-x) = 1. 
+
+>> Why it must be so
+Call minus put pays S_T - K in every state, which is one share financed partly by a
+loan repaying K. Equal payoffs must have equal prices. 
+
+>> Numerical test on different inputs
+   S  K    r sigma     T c_minus_p S_minus_PVK
+  30 29 0.05  0.25 0.333  1.479328    1.479328
+  50 60 0.02  0.40 1.000 -8.811920   -8.811920
+ 100 80 0.10  0.15 2.000 34.501540   34.501540
+
+
+========================================================================
+Problem 13.27
+Question: Volatility and standard error from 15 weekly prices
+========================================================================
+
+>> Weekly log returns and squared deviations from the mean
+ week price         u squared_dev
+    2  32.0  0.057894  0.00261419
+    3  31.1 -0.028528  0.00124559
+    4  30.1 -0.032683  0.00155611
+    5  30.2  0.003317  0.00001189
+    6  30.3  0.003306  0.00001197
+    7  30.6  0.009852  0.00000953
+    8  33.0  0.075508  0.00472556
+    9  32.9 -0.003035  0.00009604
+   10  33.0  0.003035  0.00001391
+   11  33.5  0.015038  0.00006844
+   12  33.5  0.000000  0.00004576
+   13  33.7  0.005952  0.00000066
+   14  33.5 -0.005952  0.00016173
+   15  33.2 -0.008996  0.00024839
+n = 14 returns, mean = 0.006765, sum of squared deviations = 0.01080976
+
+>> Estimate
+Weekly s.d. = sqrt(sum / 13) = 0.028836
+Annual volatility = 0.028836 x sqrt(52) = 20.79%
+Standard error = 0.2079 / sqrt(28) = 3.93%
+Rough 95% range: 13.1% to 28.5% (wide, because there are only 14 returns)
+Two large moves (weeks 2 and 8) account for much of the variation. 
+
+
+========================================================================
+Problem 13.28
+Question: Price a security paying S_T^2 and check the BSM equation
+========================================================================
+
+>> (a) Use the distribution of ln(S_T^2)
+Under risk-neutral pricing ln S_T ~ N(ln S + (r - sig^2/2) tau, sig^2 tau).
+Hence ln S_T^2 = 2 ln S_T ~ N(2 ln S + (2r - sig^2) tau, 4 sig^2 tau).
+For a lognormal X, E[X] = exp(mean + variance/2), so E[S_T^2] = S^2 e^{(2r + sig^2) tau}.
+Price = e^{-r tau} E[S_T^2] = S^2 e^{(r + sig^2) tau}, tau = T - t.
+Same as the hint: Var(S_T) + E[S_T]^2 = E[S_T^2]. 
+
+>> (b) Try f = S^2 h(t) in the BSM equation
+f_t = S^2 h', f_S = 2 S h, f_SS = 2 h:
+S^2 h' + 2 r S^2 h + sig^2 S^2 h = r S^2 h  =>  h' = -(r + sig^2) h.
+With h(T) = 1: h(t) = e^{(r + sig^2)(T - t)}, exactly the price in (a). 
+
+>> Simulation check (assumed S = 10, r = 5%, sigma = 30%, one year)
+Formula: 115.0274;  simulation: 115.0347
+
+
+========================================================================
+Problem 13.29
+Question: S = 30, K = 29, r = 5%, sigma = 25%, T = 4 months
+========================================================================
+
+>> Inputs for the formula
+d1 = [ln(30/29) + (0.05 + 0.03125)/3] / (0.25 sqrt(1/3)) = 0.4225
+d2 = d1 - 0.25 sqrt(1/3) = 0.2782
+N(d1) = 0.6637, N(d2) = 0.6096, PV(K) = 28.5207
+
+>> (a) European call
+c = 30 N(d1) - PV(K) N(d2) = 2.5251
+
+>> (b) American call
+Also 2.5251. Exercising early gives S - K, but the live call is worth at least S - PV(K),
+which is larger; with no dividend there is nothing to gain from owning the share early. 
+
+>> (c) European put
+p = PV(K) N(-d2) - 30 N(-d1) = 1.0458
+
+>> (d) Parity
+c + PV(K) = 31.0458 and p + S = 31.0458
+
+>> Simulation check
+Call 2.5249, put 1.0457 from 1,000,000 paths.
+Keep full precision: rounding N(d) too early turns 2.53 into 2.52. 

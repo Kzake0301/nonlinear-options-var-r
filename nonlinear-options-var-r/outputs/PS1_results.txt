@@ -1,0 +1,189 @@
+
+
+========================================================================
+Problem 8.14
+Question: Why is an American option worth at least its intrinsic value?
+========================================================================
+
+>> Idea
+An American option gives the right to exercise today. A right that can be turned into
+cash X immediately cannot sell for less than X, otherwise someone buys it and collects X. 
+
+>> Test with numbers: a call quoted too cheaply
+S = 60, K = 50, intrinsic value 10, suppose the call costs 7. 
+            Step Cash
+    Buy the call   -7
+ Exercise: pay K  -50
+  Sell the share   60
+           Total    3
+
+>> Test with numbers: a put quoted too cheaply
+S = 40, K = 50, intrinsic value 10, suppose the put costs 7. 
+                Step Cash
+         Buy the put   -7
+         Buy a share  -40
+ Exercise: receive K   50
+               Total    3
+
+>> Conclusion
+Both trades earn 3 at once with no risk, so such prices cannot survive:
+C >= max(S-K, 0) and P >= max(K-S, 0).
+The extra amount above intrinsic value is the value of being able to wait.
+A European holder cannot act today, so this proof does not work for European options. 
+
+
+========================================================================
+Problem 8.15
+Question: Writing a put versus buying a call
+========================================================================
+
+>> Side by side
+             Feature          Buy_call      Write_put
+          Cash today             pay c      receive p
+ Right or obligation right to buy at K  must buy at K
+         Who decides               you the other side
+           Best case         unlimited         keep p
+          Worst case            lose c     lose K - p
+          Break-even             K + c          K - p
+
+>> Illustration (assumed K = 50, both premiums 5, financing ignored)
+ S_T Buy_call Write_put
+   0       -5       -45
+  30       -5       -15
+  45       -5         0
+  50       -5         5
+  55        0         5
+  70       15         5
+  90       35         5
+Both like a rising price, but the call buyer has a capped loss and an open gain,
+while the put writer has a capped gain and a large possible loss.
+A call buyer needs a big rise (above 55); a put writer only needs no big fall (above 45). 
+
+
+========================================================================
+Problem 8.23
+Question: Profit of 100 shares with short calls (K=50) and long puts (K=30)
+========================================================================
+
+>> Idea: one anchor point plus the slope of each region
+At S_T = 40 neither option pays and the shares are unchanged, so profit = n(5 - 7) = -2n.
+Slope = +100 (shares) - n if S_T > 50 (short calls) - n if S_T < 30 (long puts).
+Each option is on one share and financing is ignored. 
+
+>> Case n = 100
+Anchor: profit(40) = -200
+Slopes: below 30: 0, between 30 and 50: 100, above 50: 0
+Value at the kinks: profit(30) = -1200, profit(50) = 800
+
+>> Case n = 200
+Anchor: profit(40) = -400
+Slopes: below 30: -100, between 30 and 50: 100, above 50: -100
+Value at the kinks: profit(30) = -1400, profit(50) = 600
+
+n = 100: -1200 up to 30, then 100 S_T - 4200, then 800 from 50.
+  Break-even 40 + 200/100 = 42. Loss and gain are both bounded (a collar).
+n = 200: 1600 - 100 S_T, then 100 S_T - 4400, then 5600 - 100 S_T.
+  Break-evens: 16, 44 and 56. Profit is highest (1600) if the share goes to zero.
+  For large S_T the loss has no limit because 100 calls are not covered by shares. 
+
+>> Check by direct valuation of every position
+ S_T  n100  n200
+   0 -1200  1600
+  16 -1200     0
+  30 -1200 -1400
+  40  -200  -400
+  42     0  -200
+  44   200     0
+  50   800   600
+  56   800     0
+  70   800 -1400
+
+
+========================================================================
+Problem 9.10
+Question: Lower bound of a two-month European put (S=58, K=65, r=5%)
+========================================================================
+
+>> Idea: try a price that is too low and see what happens
+Suppose p = 5. Borrow 63, buy one share and one put.
+In two months the debt is 63.5272.
+The share plus put is worth max(S_T, 65) >= 65, so profit is at least 1.4728.
+
+>> Where does the free profit disappear?
+It vanishes when (S0 + p) e^{rT} >= K, that is p >= K e^{-rT} - S0. 
+Lower bound = 65 e^{-0.05/6} - 58 = 64.4606 - 58 = 6.4606, about $6.46
+It is below K - S0 = 7 because the holder receives K only in two months. 
+
+
+========================================================================
+Problem 9.22
+Question: Find the arbitrage (c = p = 3, S = 19, K = 20, r = 10%, $1 dividend)
+========================================================================
+
+>> Step 1: what should the put cost?
+p = c + PV(K) + PV(D) - S0 = 3 + 19.5062 + 0.9917 - 19 = 4.4979
+The market asks only 3, so the put is cheap: buy it and hedge it. 
+
+>> Step 2: trade
+Borrow 19, buy the share (19), buy the put (3), sell the call (3). Initial cash flow = 0. 
+
+>> Step 3: the dividend pays off part of the loan
+The $1 received at month 1 is exactly the repayment of 0.9917 borrowed today.
+The other 18.0083 grows to 18.4642 at month 3.
+
+>> Step 4: outcomes at expiry
+ S_T Share Put Short_call Repay_loan Profit
+  10    10  10          0   -18.4642 1.5358
+  18    18   2          0   -18.4642 1.5358
+  20    20   0          0   -18.4642 1.5358
+  22    22   0         -2   -18.4642 1.5358
+  35    35   0        -15   -18.4642 1.5358
+The profit is 1.5358 in every state; its present value is 1.4979.
+This assumes the dividend is certain and there are no trading costs. 
+
+
+========================================================================
+Problem 11.12
+Question: Six-month European call, K = 51, two steps of +6% or -5%
+========================================================================
+
+>> Stock tree
+Start 50; after 3 months 53 or 47.5; after 6 months 56.180, 50.350 or 45.125
+Call payoffs: 5.180, 0.000, 0.000
+
+>> Build the price by replication (shares Delta plus cash B), working backwards
+Node 53:   Delta = 0.888508, B = -44.180640, value = 2.910269
+Node 47.5: Delta = 0.000000, B = 0.000000, value = 0.000000
+Today:     Delta = 0.529140, B = -24.821924, value = 1.635071
+Call value = 1.6351
+
+>> Cross-check with risk-neutral probability
+p = (e^{r dt} - d)/(u - d) = 0.568895
+Only two up moves pay: e^{-0.025} p^2 (5.18) = 1.635071
+No real-world probability is needed because the hedge removes the risk. 
+
+
+========================================================================
+Problem 11.13
+Question: European put, parity, and early exercise of the American put
+========================================================================
+
+>> European put by backward induction
+Payoffs: 0.000, 0.650, 5.875
+Node 53: 0.276737;  node 47.5: 2.866468;  today: 1.375877
+
+>> Parity at every non-final node: c - p = S - K e^{-r tau}
+  Node c_minus_p S_minus_PVK
+ today  0.259194    0.259194
+    53  2.633532    2.633532
+  47.5 -2.866468   -2.866468
+
+>> American put: compare exercising with waiting
+  Node Exercise     Wait     Best
+    53      0.0 0.276737     wait
+  47.5      3.5 2.866468 exercise
+ today      1.0 1.645603     wait
+American put = 1.645603, early-exercise premium = 0.269726
+Yes, exercise at 47.5. From there the put ends in the money in both branches, so waiting
+adds no protection and only postpones receiving 51. 
+Gain from exercising now = 51(1 - e^{-0.0125}) = 0.633532
