@@ -9,7 +9,7 @@ All scripts run with **zero external packages** and automatically export charts 
 ---
 
 ## Core Market-Risk Result: 10-Day 99% VaR & ES (1,000,000 Scenarios)
-Evaluates a correlated short-option book (short 1 call on stock 1, short 1 put on stock 2; $\rho = 0.4$, $V_0 = -\$6.4268$, simulated directly over a 10-day horizon using Cholesky-correlated log returns, seed `7005`):
+Evaluates a correlated short-option book (short 1 call on stock 1, short 1 put on stock 2; $\rho = 0.4$, V_0 = -\$6.4268$, simulated directly over a 10-day horizon using Cholesky-correlated log returns, seed `7005`):
 
 | Method | 10-Day 99% VaR | 10-Day 99% ES | Key Takeaway |
 | :--- | :---: | :---: | :--- |
