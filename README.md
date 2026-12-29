@@ -27,8 +27,10 @@ Evaluates a correlated short-option book (short 1 call on stock 1, short 1 put o
 ---
 
 ## Visual Highlights
-[figures/PS1_Q11_13.png]
-[figures/PS1_Q8_23.png]
+<img width="1200" height="800" alt="PS1_Q11_13" src="https://github.com/user-attachments/assets/36c4e4ea-c803-4bd6-989e-6c722fa3302e" />
+<img width="1300" height="750" alt="PS1_Q8_23" src="https://github.com/user-attachments/assets/d5acfb31-ef46-4527-9c29-b6456b0e71a0" />
+
+
 
 *(Optional: you can add the generated VaR histogram PNG from `03_options_var_es_and_garch.R` right below!)*
 
