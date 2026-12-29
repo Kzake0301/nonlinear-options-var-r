@@ -20,7 +20,7 @@ Evaluates a correlated short-option book (short 1 call on stock 1, short 1 put o
 *(Without time decay, full BSM revaluation yields **$4.58** VaR.)*
 
 ## Additional Highlights
-- **Binomial Trees & Early Exercise:** Two-step European call ($c_0 = \$1.6351$), European put ($p_0 = \$1.3759$), node-by-node put-call parity checks, and American put valuation ($P_0 = \$1.6456$, optimal early exercise at $S_d = \$47.50$).
+- **Binomial Trees & Early Exercise:** Two-step European call (c_0 = \$1.6351), European put (p_0 = \$1.3759), node-by-node put-call parity checks, and American put valuation (P_0 = \$1.6456, optimal early exercise at S_d = \$47.50).
 - **Historical Volatility & Stochastic Calculus:** Itô's lemma transformations, BSM PDE verification, and annualized historical volatility estimation ($\hat{\sigma} = 20.79\%$, SE $= 3.93\%$).
 - **Volatility Term Structure:** EWMA ($\lambda = 0.94$) vs. mean-reverting GARCH(1,1) updates, continuous-time diffusion equivalence, and shock-decay profiles over 20/40/60-day horizons.
 
