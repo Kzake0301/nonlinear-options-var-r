@@ -32,8 +32,6 @@ Evaluates a correlated short-option book (short 1 call on stock 1, short 1 put o
 <img width="1400" height="650" alt="PS2_Q13_27" src="https://github.com/user-attachments/assets/48db36c4-a834-4cba-b2d8-f903d1664757" />
 <img width="1300" height="750" alt="PS3_Q20_8" src="https://github.com/user-attachments/assets/c3f039c3-667f-43d3-86e2-875bd8885739" />
 <img width="1300" height="750" alt="PS3_Q20_20" src="https://github.com/user-attachments/assets/7fe7e70b-28ae-43f0-8869-52efe56af438" />
-*(Optional: you can add the generated VaR histogram PNG from `03_options_var_es_and_garch.R` right below!)*
-
 ---
 
 ## Repository Structure
